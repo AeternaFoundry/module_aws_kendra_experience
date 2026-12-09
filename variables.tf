@@ -15,6 +15,10 @@ Optional:
             - faq_ids (optional)
         - user_identity_configuration (optional, block):
             - identity_attribute_name (required)
+    - timeouts (block):
+        - create (optional)
+        - delete (optional)
+        - update (optional)
 EOT
 
   type = map(object({
@@ -33,6 +37,11 @@ EOT
         identity_attribute_name = string
       }))
     }))
+    timeouts = optional(object({
+      create = optional(string)
+      delete = optional(string)
+      update = optional(string)
+    }))
   }))
   validation {
     condition = alltrue([
@@ -40,7 +49,7 @@ EOT
         can(regex("[0-9A-Za-z][0-9A-Za-z-]*", v.index_id))
       )
     ])
-    error_message = ""
+    error_message = "must match [0-9A-Za-z][0-9A-Za-z-]*"
   }
   # Note: 6 additional provider-side validators are enforced at apply time but not mirrored as validation{} blocks here (bespoke or non-mechanically-translatable).
 }
